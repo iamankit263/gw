@@ -6,6 +6,8 @@ import { AuthController } from './auth.controller.js';
 import { AuthService } from './auth.service.js';
 import { User } from './entities/user.entity.js';
 import { RefreshToken } from './entities/refresh-token.entity.js';
+import { DashboardUserEntity } from './dashboard/entities/dashboard-user.entity.js';
+import { DashboardAuthModule } from './dashboard/dashboard-auth.module.js';
 
 @Module({
   imports: [
@@ -20,7 +22,7 @@ import { RefreshToken } from './entities/refresh-token.entity.js';
         password: config.get('DB_PASS'),
         database: config.get('DB_NAME'),
         schema: 'auth',
-        entities: [User, RefreshToken],
+        entities: [User, RefreshToken, DashboardUserEntity],
         synchronize: false,
       }),
     }),
@@ -32,6 +34,7 @@ import { RefreshToken } from './entities/refresh-token.entity.js';
         signOptions: { expiresIn: '15m' },
       }),
     }),
+    DashboardAuthModule,
   ],
   controllers: [AuthController],
   providers: [AuthService],

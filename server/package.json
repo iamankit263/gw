@@ -31,6 +31,7 @@
     "migration:revert:core": "typeorm-ts-node-esm migration:revert -d apps/core/src/datasource.ts"
   },
   "dependencies": {
+    "@aws-sdk/client-cognito-identity-provider": "^3.1156.0",
     "@nestjs/common": "^12.0.1",
     "@nestjs/config": "^12.1.1",
     "@nestjs/core": "^12.0.1",
@@ -43,11 +44,14 @@
     "bcrypt": "^6.0.0",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.15.1",
+    "cookie-parser": "^1.4.7",
     "dotenv": "^18.0.10",
+    "jose": "^6.1.0",
     "pg": "^8.23.1",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",
-    "typeorm": "^0.3.31"
+    "typeorm": "^0.3.31",
+    "zod": "^3.25.76"
   },
   "devDependencies": {
     "@nestjs/cli": "^12.0.0",
@@ -56,6 +60,7 @@
     "@nestjs/testing": "^12.0.1",
     "@rspack/core": "^2.1.10",
     "@types/bcrypt": "^6.0.0",
+    "@types/cookie-parser": "^1.4.10",
     "@types/express": "^5.0.0",
     "@types/node": "^24.0.0",
     "@types/supertest": "^7.0.0",

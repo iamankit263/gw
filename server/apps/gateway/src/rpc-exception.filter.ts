@@ -4,6 +4,8 @@ import type { Response } from 'express';
 interface RpcErrorShape {
   status?: number;
   message?: string;
+  code?: string;
+  details?: { field: string; message: string }[];
 }
 
 function isRpcErrorShape(error: unknown): error is RpcErrorShape {
@@ -22,7 +24,12 @@ export class RpcToHttpExceptionFilter implements ExceptionFilter {
 
     if (isRpcErrorShape(exception)) {
       const status = typeof exception.status === 'number' ? exception.status : 500;
-      response.status(status).json({ statusCode: status, message: exception.message ?? 'Internal server error' });
+      response.status(status).json({
+        statusCode: status,
+        message: exception.message ?? 'Internal server error',
+        ...(exception.code ? { code: exception.code } : {}),
+        ...(exception.details ? { details: exception.details } : {}),
+      });
       return;
     }
 
